@@ -1,0 +1,13 @@
+# Swift Package Manager
+.build/
+.swiftpm/
+
+# 图标文件
+AppIcon.icns
+AppIcon.iconset/
+
+# 临时文件
+.DS_Store
+*.swp
+*.swo
+*~

@@ -1,0 +1,29 @@
+name: ci
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  macos-build:
+    runs-on: macos-14
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Make scripts executable
+        run: chmod +x app/build_app.sh dmg/create_dmg.sh source/scripts/create_icon.sh
+
+      - name: Build app bundle
+        working-directory: app
+        run: ./build_app.sh
+
+      - name: Build DMG
+        working-directory: dmg
+        run: ./create_dmg.sh

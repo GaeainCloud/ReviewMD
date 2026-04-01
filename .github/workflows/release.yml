@@ -1,0 +1,46 @@
+name: release
+
+on:
+  push:
+    tags:
+      - "*.*.*"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-and-release:
+    runs-on: macos-14
+    env:
+      REVIEWMD_VERSION: ${{ github.ref_type == 'tag' && github.ref_name || 'dev' }}
+      REVIEWMD_BUILD_NUMBER: ${{ github.run_number }}
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Make scripts executable
+        run: chmod +x app/build_app.sh dmg/create_dmg.sh source/scripts/create_icon.sh
+
+      - name: Build app bundle
+        working-directory: app
+        run: ./build_app.sh
+
+      - name: Build DMG
+        working-directory: dmg
+        run: ./create_dmg.sh
+
+      - name: Generate checksum
+        working-directory: dmg
+        run: shasum -a 256 "ReviewMD-${REVIEWMD_VERSION}.dmg" > "ReviewMD-${REVIEWMD_VERSION}.dmg.sha256"
+
+      - name: Publish GitHub Release
+        if: github.ref_type == 'tag'
+        uses: softprops/action-gh-release@v2
+        with:
+          name: ReviewMD ${{ github.ref_name }}
+          generate_release_notes: true
+          files: |
+            dmg/ReviewMD-${{ github.ref_name }}.dmg
+            dmg/ReviewMD-${{ github.ref_name }}.dmg.sha256

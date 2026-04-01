@@ -1,0 +1,30 @@
+# macOS / SwiftPM build outputs
+.build/
+.swiftpm/
+DerivedData/
+*.xcarchive
+*.xcodeproj/project.xcworkspace/xcuserdata/
+*.xcodeproj/xcuserdata/
+*.xcuserstate
+
+# App bundle and release artifacts
+app/ReviewMD.app/
+app/*.app/
+dmg/*.dmg
+dmg/*.dmg.sha256
+dmg/*.tmp.dmg
+dmg/dmg_temp/
+source/AppIcon.icns
+source/AppIcon.iconset/
+
+# Local-only assets not intended for the public repository
+build/
+ios/
+appstore-screenshots/
+appstore-support-site/
+
+# Common macOS junk
+.DS_Store
+*.swp
+*.swo
+*~
